@@ -15,6 +15,9 @@ export const getAllOrders = async (req, res) => {
 export const getOrder = async (req, res) => {
     try {
         const order = await Order.findById(req.params.id).populate('user', 'name email').populate('items.product');
+        if (!order) {
+            return res.status(404).json({ status: 'fail', message: 'Order not found' });
+        }
         res.status(200).json({ status: 'success', data: { order } });
     } catch (err) {
         res.status(404).json({ status: 'fail', message: 'Order not found' });
